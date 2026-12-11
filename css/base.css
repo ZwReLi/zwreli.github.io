@@ -1,0 +1,230 @@
+:root {
+  --bg-body: #f1f5f9;
+  --text-main: #1e293b;
+  --text-muted: #334155;
+  --primary: #1e293b;
+  --accent: #be123c;
+  --cardbg: #f8fafc;
+  --card-border: #1e293b;
+  --card-header-bg: #1e293b;
+  --card-header-text: #ffffff;
+  --tagbg: #e2e8f0;
+  --tagtext: #334155;
+  --rules-bg: #f1f5f9;
+  --rules-border: #334155;
+  --rules-header-bg: #334155;
+  --input-bg: #ffffff;
+  --input-border: #cbd5e1;
+  --filter-btn-border: #cbd5e1;
+  --filter-btn-hover: #cbd5e1;
+  --hr-color: #cbd5e1;
+  --mark-bg: #fef08a;
+  --mark-text: #000000;
+  --code-bg: #e2e8f0;
+  --code-text: #0f172a;
+  --nftbg: rgba(251, 113, 133, 0.5);
+  --nfttext: #991b1b;
+  --nft-card-bg: rgba(225, 29, 72, 0.1);
+  --nft-card-border: #fca5a5;
+}
+
+body.dark-mode {
+  --bg-body: #0f172a;
+  --text-main: #f8fafc;
+  --text-muted: #cbd5e1;
+  --primary: #38bdf8;
+  --accent: #f896a5;
+  --cardbg: #1e293b;
+  --card-border: #334155;
+  --card-header-bg: #0b1329;
+  --card-header-text: #f8fafc;
+  --tagbg: #334155;
+  --tagtext: #e2e8f0;
+  --rules-bg: #1e293b;
+  --rules-border: #334155;
+  --rules-header-bg: #0b1329;
+  --input-bg: #1e293b;
+  --input-border: #475569;
+  --filter-btn-border: #475569;
+  --filter-btn-hover: #334155;
+  --hr-color: #334155;
+  --mark-bg: #854d0e;
+  --mark-text: #fef08a;
+  --code-bg: #0f172a;
+  --code-text: #e2e8f0;
+  --nftbg: rgba(251, 113, 133, 0.5);
+  --nfttext: #fecdd3;
+  --nft-card-bg: rgba(225, 29, 72, 0.1);
+  --nft-card-border: rgba(251, 113, 133, 0.35);
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  background-color: var(--bg-body);
+  color: var(--text-main);
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 20px;
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+a {
+  color: var(--accent);
+}
+
+mark {
+  background-color: var(--mark-bg);
+  color: var(--mark-text);
+  padding: 0;
+  border-radius: 3px;
+}
+
+code {
+  background-color: var(--code-bg);
+  color: var(--code-text);
+  padding: 2px 6px;
+  border-radius: 4px;
+  white-space: nowrap;
+}
+
+hr {
+  border: none;
+  border-top: 1px solid var(--hr-color);
+  margin: 12px 0;
+}
+
+.header-container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+  gap: 12px;
+}
+
+.header-title {
+  color: var(--primary);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 0;
+  font-size: 1.75rem;
+}
+
+.header-title-short {
+  display: none;
+}
+
+.header-actions {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.header-link-btn {
+  text-decoration: none;
+}
+
+.header-btn {
+  background-color: var(--cardbg);
+  color: var(--text-main);
+  border: 1px solid var(--input-border);
+  height: 36px;
+  padding: 0 14px;
+  border-radius: 20px;
+  cursor: pointer;
+  font-size: 0.9rem;
+  font-weight: 600;
+  font-family: inherit;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+}
+
+.header-btn:hover {
+  background-color: var(--tagbg);
+}
+
+#loading {
+  text-align: center;
+  padding: 40px;
+  font-size: 1.15rem;
+  color: var(--tagtext);
+}
+
+.error-text {
+  color: var(--accent);
+}
+
+.catalog-empty {
+  text-align: center;
+  padding: 24px;
+  color: var(--tagtext);
+}
+
+.clipboard-fallback-textarea {
+  position: fixed;
+  left: -9999px;
+  top: 0;
+  opacity: 0;
+}
+
+.rules-intro {
+  position: relative;
+  margin: 0 auto 14px;
+  padding: 10px 12px;
+  max-width: 60ch;
+  text-align: center;
+  font-style: italic;
+  font-size: 1.03rem;
+  line-height: 1.5;
+  letter-spacing: 0.01em;
+  opacity: 0.92;
+  border-bottom: 1px solid var(--hr-color);
+}
+
+.rules-intro::before,
+.rules-intro::after {
+  font-family: Georgia, serif;
+  font-size: 1.6rem;
+  line-height: 0;
+  opacity: 0.45;
+  vertical-align: -0.25em;
+}
+
+.rules-intro::before {
+  content: "\201C";
+  margin-right: 0.2rem;
+}
+
+.rules-intro::after {
+  content: "\201D";
+  margin-left: 0.2rem;
+}
+
+@media screen and (max-width: 680px) {
+  body {
+    padding: 14px;
+  }
+
+  .header-title {
+    font-size: 1.5rem;
+  }
+}
+
+@media screen and (max-width: 480px) {
+  body {
+    padding: 10px;
+  }
+
+  .header-title-icon,
+  .header-title-full {
+    display: none;
+  }
+
+  .header-title-short {
+    display: inline;
+  }
+}

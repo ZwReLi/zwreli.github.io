@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ZweiteReiheLinks</title>
+ 
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="styles.css">
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/PapaParse/5.4.1/papaparse.min.js"></script>
+</head>
+<body class="dark-mode">
+  <script>
+    if (localStorage.getItem('theme') === 'light') {
+      document.body.classList.remove('dark-mode');
+    }
+  </script>
+
+  <header class="header-container">
+    <h1 class="header-title">
+      <i class="fa-solid fa-film header-title-icon"></i>
+      <span class="header-title-full">ZweiteReiheLinks</span>
+      <span class="header-title-short">ZwReLi</span>
+    </h1>
+    <div class="header-actions">
+      <a id="spreadsheet-link" href="#" target="_blank" rel="noopener" class="header-btn header-link-btn" title="View Raw Google Sheets Data">
+        <i class="fa-solid fa-table"></i>
+        <span>Spreadsheet</span>
+      </a>
+      <button type="button" id="theme-toggle" class="header-btn" aria-label="Toggle Theme">
+        <i class="fa-solid fa-moon"></i>
+      </button>
+    </div>
+  </header>
+
+  <section class="rules-box" id="info-hub-box">
+    <div class="hub-tabs" role="tablist">
+      <button type="button" class="hub-tab active" data-hub-tab="rules" role="tab" aria-selected="true">
+        <i class="fa-solid fa-book-open"></i>
+        <span>Rules</span>
+      </button>
+      <button type="button" class="hub-tab" data-hub-tab="guide" role="tab" aria-selected="false">
+        <i class="fa-solid fa-circle-info"></i>
+        <span>Guide</span>
+      </button>
+      <button type="button" class="hub-tab" data-hub-tab="nft" role="tab" aria-selected="false">
+        <i class="fa-solid fa-hourglass-half"></i>
+        <span>fresh off NFT</span>
+      </button>
+      <button type="button" class="hub-tab" data-hub-tab="highlights" role="tab" aria-selected="false">
+        <i class="fa-solid fa-fire"></i>
+        <span>Highlights</span>
+      </button>
+      <button type="button" class="hub-tab" data-hub-tab="stats" role="tab" aria-selected="false">
+        <i class="fa-solid fa-chart-pie"></i>
+        <span>Stats</span>
+      </button>
+      <button type="button" class="hub-tab" data-hub-tab="masters" role="tab" aria-selected="false">
+        <i class="fa-solid fa-user-secret"></i>
+        <span>my masters</span>
+      </button>
+    </div>
+
+    <div class="rules-body">
+      <div class="hub-panel active" data-hub-panel="rules" role="tabpanel">
+        <blockquote class="rules-intro">
+          Grew up in a theatre, fell in love with musicals and can't get enough.
+        </blockquote>
+        <ul class="rules-list">
+          <li>
+            <div>Please contact me :) My turnaround time is usually somewhere between an hour and a week. Feel free to send a friendly reminder if I haven't replied after a few days.</div>
+          </li>
+          <li>
+            <div>If you find something you want, please send your full list. But I'd be happy to take any recommendations with it.</div>
+          </li>
+          <li>
+            <div>I provide links via MEGA and accept MEGA and Google Drive for receiving.</div>
+          </li>
+          <li>
+            <div>My links will work for at least a week. Didn't manage in time? Just ask for a fresh link!</div>
+          </li>
+          <li>
+            <div>Please send original files only! No screen recordings, re-encodes, or rips.</div>
+          </li>
+          <li>
+            <div>I strictly respect all NFT dates and other restrictions set by the master. Please do not request NFT items prior to their release date. No exceptions will be made!</div>
+          </li>
+        </ul>
+      </div>
+
+      <div class="hub-panel" data-hub-panel="highlights" role="tabpanel">
+        <div class="hub-sections-stack">
+          <div class="hub-section-block">
+            <h3 class="hub-section-heading" id="recent-additions-heading">
+              <i class="fa-solid fa-calendar-plus hub-heading-icon"></i> last 7 days
+            </h3>
+            <ul class="hub-entry-list" id="recent-additions-list"></ul>
+          </div>
+          <div class="hub-section-block">
+            <h3 class="hub-section-heading">
+              most requested from my list
+            </h3>
+            <ul class="hub-entry-list" id="hot-wants-list"></ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="hub-panel" data-hub-panel="nft" role="tabpanel">
+        <div id="nft-box">
+          <div class="hub-sections-stack">
+            <div class="hub-section-block">
+              <h3 class="hub-section-heading">
+                fresh off-NFT
+              </h3>
+              <ul class="hub-entry-list" id="nft-fresh-list"></ul>
+            </div>
+            <div class="hub-section-block">
+              <h3 class="hub-section-heading">
+                soon off-NFT
+              </h3>
+              <ul class="hub-entry-list" id="nft-upcoming-list"></ul>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="hub-panel" data-hub-panel="masters" role="tabpanel">
+        <div class="hub-section-block">
+          <h3 class="hub-section-heading">
+            All listed NFT dates except directly through me!
+          </h3>
+          <ul class="hub-entry-list" id="my-masters-list"></ul>
+        </div>
+      </div>
+
+      <div class="hub-panel" data-hub-panel="stats" role="tabpanel">
+        <ul class="rules-list" id="stats-list">
+          <li>
+            <i class="fa-solid fa-trophy"></i>
+            <div>
+              <strong>My firsts:</strong>
+              <span class="badge"><i class="fa-solid fa-cart-shopping"></i> 2026-10-18</span>
+              <span class="badge"><i class="fa-solid fa-gift"></i> 2026-10-19</span>
+              <span class="badge"><i class="fa-solid fa-arrows-rotate"></i> 2026-10-21</span>
+              <span class="badge"><i class="fa-solid fa-user-secret"></i> 2026-11-17</span>
+            </div>
+          </li>
+          <li>
+            <i class="fa-solid fa-chart-pie"></i>
+            <span id="catalog-stats"></span>
+          </li>
+        </ul>
+      </div>
+
+      <div class="hub-panel" data-hub-panel="guide" role="tabpanel">
+        <ul class="rules-list legend-info-list">
+          <li>
+            <div>I am abbreviating a lot, but you can still search "February", "Evening" and "Revival", even though I list them as "Feb", "E" and "Rev.".</div>
+          </li>
+          <li>
+            <div>Painful as it is: City names are in English and adaptations of English shows are listed under their English title.</div>
+          </li>
+          <li>
+            <div>Entries are sorted alphabetically by title (ignoring leading articles), then newest to oldest.</div>
+          </li>
+          <li>
+            <div>Subtitles are not hardcoded unless stated otherwise.</div>
+          </li>
+        </ul>
+
+        <div class="legend-grid">
+          <div class="legend-row">
+            <div class="legend-category">Base</div>
+            <ul class="legend-items">
+              <li><span class="badge"><i class="fa-solid fa-video"></i></span> <span>Video</span></li>
+              <li><span class="badge media-type-badge"><svg class="icon-audio-svg" viewBox="0 0 512 512" aria-hidden="true"><title>Untracked Audio</title><path fill="currentColor" d="M16 160H100L224 52V460L100 352H16A16 16 0 0 1 0 336V176A16 16 0 0 1 16 160Z"/><path fill="none" stroke="currentColor" stroke-width="52" stroke-linecap="round" d="M264 288C300 164 340 164 375 256C410 348 450 348 486 224"/></svg></span> <span>Untracked Audio</span></li>
+              <li><span class="badge">DE</span> <span>Language [EN]</span></li>
+              <li><span class="badge media-type-badge"><svg class="icon-highlights-svg" viewBox="0 0 576 512" aria-hidden="true"><title>Highlights</title><path fill="currentColor" fill-rule="evenodd" d="M64 64H320A64 64 0 0 1 384 128V384A64 64 0 0 1 320 448H64A64 64 0 0 1 0 384V128A64 64 0 0 1 64 64ZM192 90L232 201L349.9 204.7L256.7 277L289.6 390.3L192 324L94.4 390.3L127.3 277L34.1 204.7L152 201Z"/><path fill="currentColor" d="M416 192L528.9 112.9C550.2 98 576 113.2 576 139.1V372.9C576 398.8 550.2 414 528.9 400.1L416 320V192Z"/></svg></span> <span>Highlights</span></li>
+              <li><span class="badge media-type-badge"><svg class="icon-audio-svg" viewBox="0 0 512 512" aria-hidden="true"><title>Tracked Audio</title><path fill="currentColor" d="M16 160H100L224 52V460L100 352H16A16 16 0 0 1 0 336V176A16 16 0 0 1 16 160Z"/><rect fill="currentColor" x="260" y="104" width="244" height="52" rx="26"/><rect fill="currentColor" x="260" y="230" width="244" height="52" rx="26"/><rect fill="currentColor" x="260" y="356" width="244" height="52" rx="26"/></svg></span> <span>Tracked Audio</span></li>
+              <li><span class="badge"><i class="fa-solid fa-user-secret"></i></span> <span>Master</span></li>
+            </ul>
+          </div>
+
+          <div class="legend-row">
+            <div class="legend-category">Trading</div>
+            <ul class="legend-items">
+              <li><span class="badge"><i class="fa-solid fa-arrows-rotate"></i></span> <span>Tradable</span></li>
+              <li><span class="badge"><i class="fa-solid fa-gift"></i></span> <span>Giftable</span></li>
+              <li><span class="badge"><i class="fa-solid fa-arrows-rotate"></i> Date</span> <span>NFT expired</span></li>
+              <li><span class="badge badge-nft"><i class="fa-solid fa-arrows-rotate"></i></span> <span>NFT</span></li>
+              <li><span class="badge badge-nft"><i class="fa-solid fa-gift"></i></span> <span>NFG</span></li>
+              <li><span class="badge badge-nft"><i class="fa-solid fa-arrows-rotate"></i> Date</span> <span>NFT until</span></li>
+            </ul>
+          </div>
+
+          <div class="legend-row">
+            <div class="legend-category">File</div>
+            <ul class="legend-items">
+              <li><span class="badge"><i class="fa-solid fa-file"></i></span> <span>Main File Size</span></li>
+              <li><span class="badge"><i class="fa-solid fa-clock"></i></span> <span>Runtime</span></li>
+              <li><span class="badge"><i class="fa-solid fa-closed-captioning"></i></span> <span>Subtitle</span></li>
+              <li><span class="badge"><i class="fa-solid fa-folder"></i></span> <span>Folder Size</span></li>
+              <li><span class="badge"><i class="fa-solid fa-database"></i></span> <span>EncoraID</span></li>
+              <li><span class="badge"><i class="fa-solid fa-ear-deaf"></i></span> <span>SDH Subtitle</span></li>
+            </ul>
+          </div>
+
+          <div class="legend-row">
+            <div class="legend-category">Info</div>
+            <ul class="legend-items">
+              <li><span class="badge badge-pending"><i class="fa-solid fa-clock"></i></span> <span>Pending</span></li>
+              <li><span class="badge"><i class="fa-solid fa-users"></i></span> <span>Cast</span></li>
+              <li><span class="badge"><i class="fa-solid fa-images"></i></span> <span>Preview</span></li>
+              <li><span class="badge badge-incomplete"><i class="fa-solid fa-triangle-exclamation"></i></span> <span>Incomplete</span></li>
+              <li><span class="badge"><i class="fa-solid fa-circle-info"></i></span> <span>Notes</span></li>
+              <li><span class="badge"><i class="fa-regular fa-copy"></i></span> <span>Copy</span></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="legend-footer-note">
+          <div class="legend-footer-item">
+            <i class="fa-solid fa-database"></i>
+            <span>Any extra info or corrections for my listings are always appreciated. I don't have an Encora account!</span>
+          </div>
+          <div class="legend-footer-item">
+            <i class="fa-solid fa-lightbulb legend-footer-bulb"></i>
+            <span>If you find anything unintuitive or have suggestions for improvement, please contact me!</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="search-wrapper" id="search-wrapper">
+    <div class="search-field-row">
+      <input
+        type="text"
+        id="search-input"
+        class="search-input"
+        placeholder="Search by Title, Location, Date, Master, Cast, ... (e.g. Hadestown MTTZ 2026)"
+        autocomplete="off"
+        spellcheck="false"
+      >
+      <textarea
+        id="search-textarea"
+        class="search-input search-textarea"
+        rows="3"
+        placeholder="Paste your wants list... Enter one search per line. e.g.:&#10;Into the Woods | Bridge Theatre | December, 2025 | Jagweed | Video&#10;Hamilton | February, 2022 (1) | Sbeve/QuoxWoodTrees &#10;Maybe Happy Ending | Broadway | October 16, 2024 | bikinibottomday"
+        spellcheck="false"
+        hidden
+      ></textarea>
+      <div class="search-controls">
+        <button type="button" id="search-clear-btn" class="search-icon-btn" title="Clear search" aria-label="Clear search" hidden>
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+        <button type="button" id="search-multiline-btn" class="search-icon-btn search-multiline-btn" title="Toggle multiline / bulk search" aria-label="Toggle multiline search" aria-pressed="false">
+          <svg class="icon-square-corners" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M4 8.5V5.2A1.2 1.2 0 0 1 5.2 4H8.5M15.5 4H18.8A1.2 1.2 0 0 1 20 5.2V8.5M20 15.5V18.8A1.2 1.2 0 0 1 18.8 20H15.5M8.5 20H5.2A1.2 1.2 0 0 1 4 18.8V15.5" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div id="filter-container" class="filter-container"></div>
+  <div id="loading"><i class="fa-solid fa-spinner fa-spin"></i> Loading catalog data...</div>
+  <div id="catalog-container"></div>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>

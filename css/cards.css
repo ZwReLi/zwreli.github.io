@@ -1,0 +1,367 @@
+.showcard {
+  background-color: var(--cardbg);
+  border: 1px solid var(--card-border);
+  border-radius: 10px;
+  margin-bottom: 24px;
+  overflow: hidden;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+}
+
+.parent-card {
+  margin-bottom: 12px;
+}
+
+.child-card {
+  margin-bottom: 8px;
+  border: 1px solid var(--card-border);
+  box-shadow: none;
+}
+
+.child-card:last-child {
+  margin-bottom: 0;
+}
+
+.child-card.is-nft {
+  background-color: var(--nft-card-bg);
+  border-color: var(--nft-card-border);
+}
+
+.child-card.is-nft .child-header {
+  background-color: var(--nft-card-bg);
+}
+
+.child-card.is-nft .card-body {
+  border-top-color: var(--nft-card-border);
+}
+
+.card-header {
+  background-color: var(--card-header-bg);
+  color: var(--card-header-text);
+  padding: 10px 16px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  cursor: pointer;
+  user-select: none;
+}
+
+.parent-header {
+  padding: 9px 16px;
+}
+
+.child-header {
+  background: var(--cardbg);
+  color: var(--text-main);
+  padding: 8px 12px;
+}
+
+.child-header-main {
+  display: flex;
+  gap: 6px 8px;
+  align-items: center;
+  flex-wrap: wrap;
+  flex: 1;
+  min-width: 0;
+}
+
+.child-header-date {
+  font-size: 0.97rem;
+}
+
+.child-header-badges {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.card-title {
+  font-size: 1.32rem;
+  font-weight: 700;
+  margin: 0;
+  color: var(--card-header-text);
+}
+
+.card-toggle-btn {
+  background: transparent;
+  border: none;
+  color: var(--card-header-text);
+  cursor: pointer;
+  font-size: 1rem;
+  padding: 4px;
+  border-radius: 4px;
+  transition: opacity 0.2s ease;
+  opacity: 0.8;
+  flex-shrink: 0;
+}
+
+.child-header .card-toggle-btn {
+  color: var(--text-main);
+}
+
+.card-toggle-btn:hover {
+  opacity: 1;
+  background-color: rgba(255, 255, 255, 0.15);
+}
+
+.card-toggle-btn i {
+  transition: transform 0.25s ease;
+}
+
+.showcard.collapsed .card-details {
+  display: none;
+}
+
+.showcard.collapsed .card-toggle-btn i {
+  transform: rotate(180deg);
+}
+
+.parent-details {
+  padding: 8px;
+  background: var(--bg-body);
+}
+
+.card-body {
+  padding: 14px 16px;
+}
+
+.child-card .card-body {
+  border-top: 1px solid var(--input-border);
+  padding: 10px 12px;
+}
+
+.badges-row {
+  display: flex;
+  justify-content: flex-start;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.showcard:not(.collapsed) .badges-row {
+  margin-bottom: 12px;
+}
+
+.badge-group {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.badge-group.nowrap {
+  flex-wrap: nowrap;
+}
+
+.badge-group.right-aligned {
+  margin-left: auto;
+  margin-right: -4px;
+}
+
+.badge {
+  background-color: var(--tagbg);
+  color: var(--tagtext);
+  font-size: 0.85rem;
+  font-weight: 600;
+  font-family: inherit;
+  line-height: 1.2;
+  padding: 4px 6px;
+  border: none;
+  border-radius: 5px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+}
+
+.badge-nft,
+.badge-pending,
+.badge-incomplete {
+  background-color: var(--nftbg);
+  color: var(--nfttext);
+}
+
+.media-type-badge {
+  border: 1px solid var(--input-border);
+}
+
+.icon-highlights-svg {
+  width: 1.125em;
+  height: 1em;
+  vertical-align: -0.125em;
+  display: inline-block;
+  flex-shrink: 0;
+}
+
+.icon-audio-svg {
+  width: 1em;
+  height: 1em;
+  vertical-align: -0.125em;
+  display: inline-block;
+  flex-shrink: 0;
+}
+.icon-speaker-svg {
+  width: 0.55em;
+  height: 1em;
+  vertical-align: -0.125em;
+  display: inline-block;
+  flex-shrink: 0;
+}
+.badge-sub,
+.badge-sdh,
+.badge-sub-neutral {
+  white-space: normal;
+  line-height: 1.35;
+  text-align: left;
+}
+
+.badge-sub-expandable {
+  position: relative;
+  border: 1px solid transparent;
+  cursor: pointer;
+  max-width: 100%;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.badge-sub-expandable:hover {
+  border-color: var(--primary);
+}
+
+.badge-sub-expandable[data-expanded="false"] {
+  max-width: 105px;
+  overflow: hidden;
+  white-space: nowrap;
+  padding-right: 22px;
+}
+
+.badge-sub-fade {
+  position: absolute;
+  right: 0;
+  top: 0;
+  bottom: 0;
+  width: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  padding-right: 6px;
+  background: linear-gradient(to right, transparent 0%, var(--tagbg) 58%);
+  color: var(--tagtext);
+  font-size: 0.72rem;
+  opacity: 0.85;
+  pointer-events: none;
+}
+
+.badge-sub-expandable[data-expanded="true"] .badge-sub-fade {
+  display: none;
+}
+
+.sub-entry {
+  display: inline-flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 5px;
+  max-width: 100%;
+}
+
+.sub-credit {
+  font-size: 0.82rem;
+  font-style: italic;
+  color: var(--text-muted);
+  opacity: 0.85;
+}
+
+.subtitle-badges-list {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 10px;
+  max-width: 100%;
+}
+
+.subtitles-preview-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  margin-top: 10px;
+}
+
+.copy-btn {
+  cursor: pointer;
+  margin-left: 4px;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.copy-btn:hover {
+  background-color: var(--filter-btn-hover);
+  color: var(--text-main);
+}
+
+.copy-btn.copied {
+  background-color: rgba(16, 185, 129, 0.2);
+  color: #10b981;
+}
+
+.section-title {
+  font-weight: 700;
+  color: var(--primary);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 10px;
+  margin-bottom: 4px;
+}
+
+.section-content {
+  font-size: 0.92rem;
+  line-height: 1.5;
+  color: var(--text-muted);
+}
+
+.master-notes {
+  margin-top: 10px;
+}
+
+.preview-link {
+  margin-left: auto;
+  text-align: right;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  word-break: break-all;
+}
+
+.card-footer-details {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.9rem;
+  flex-wrap: wrap;
+  gap: 8px;
+  color: var(--text-muted);
+}
+
+.card-footer-details code {
+  white-space: normal;
+  word-break: break-all;
+}
+
+@media screen and (max-width: 680px) {
+  .card-title {
+    font-size: 1.12rem;
+  }
+
+  .child-header {
+    padding: 6px 8px;
+  }
+
+  .child-header-date {
+    font-size: 0.85rem;
+  }
+
+  .child-header .badge {
+    font-size: 0.75rem;
+    padding: 2px 6px;
+  }
+}

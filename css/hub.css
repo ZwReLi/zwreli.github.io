@@ -1,0 +1,410 @@
+.rules-box {
+  background-color: var(--rules-bg);
+  border: 1px solid var(--rules-border);
+  border-radius: 10px;
+  margin-bottom: 20px;
+  overflow: hidden;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+}
+
+.hub-tabs {
+  display: flex;
+  background-color: var(--rules-header-bg);
+  border-bottom: 1px solid var(--rules-border);
+}
+
+.rules-box.collapsed .hub-tabs {
+  border-bottom: none;
+}
+
+.rules-box.collapsed .rules-body {
+  display: none;
+}
+
+.hub-tab {
+  flex: 1 1 0;
+  background: transparent;
+  color: rgba(255, 255, 255, 0.82);
+  border: none;
+  border-right: 1px solid rgba(255, 255, 255, 0.14);
+  padding: 11px 8px;
+  font-size: 0.92rem;
+  font-weight: 600;
+  font-family: inherit;
+  white-space: nowrap;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  text-align: center;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.hub-tab[hidden],
+.hub-panel[hidden] {
+  display: none;
+}
+
+.hub-tab:last-child,
+.hub-tabs:has(.hub-tab[data-hub-tab="masters"][hidden]) .hub-tab:nth-last-child(2) {
+  border-right: none;
+}
+
+.hub-tab:hover {
+  background-color: rgba(255, 255, 255, 0.1);
+  color: #ffffff;
+}
+
+.hub-tab.active {
+  background-color: var(--rules-bg);
+  color: var(--text-main);
+  box-shadow: inset 0 3px 0 var(--primary);
+}
+
+.hub-panel {
+  display: none;
+}
+
+.hub-panel.active {
+  display: block;
+}
+
+.rules-body {
+  padding: 16px;
+  color: var(--text-muted);
+}
+
+.rules-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.rules-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  margin-bottom: 10px;
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+
+.rules-list li:last-child {
+  margin-bottom: 0;
+}
+
+.rules-list i {
+  color: var(--tagtext);
+  font-size: 1rem;
+  width: 20px;
+  text-align: center;
+  flex-shrink: 0;
+  margin-top: 3px;
+}
+
+.stat-link {
+  cursor: pointer;
+  text-decoration: underline;
+  text-decoration-style: dotted;
+  text-underline-offset: 3px;
+  transition: color 0.15s ease;
+}
+
+.stat-link:hover {
+  color: var(--primary);
+  text-decoration-style: solid;
+}
+
+.hub-section-heading {
+  margin-top: 0;
+  font-size: 1.02rem;
+  color: var(--text-main);
+  border-bottom: 1px solid var(--hr-color);
+  padding-bottom: 8px;
+  margin-bottom: 12px;
+}
+
+.hub-heading-icon {
+  opacity: 0.75;
+}
+
+.legend-info-list {
+  margin-bottom: 16px;
+}
+
+.hub-sections-stack {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 16px;
+}
+
+.hub-section-block {
+  min-width: 0;
+}
+
+.hub-section-block + .hub-section-block {
+  border-top: 1px solid var(--hr-color);
+  padding-top: 16px;
+}
+
+.hub-section-block .hub-section-heading {
+  border-bottom: none;
+  padding-bottom: 0;
+  margin-bottom: 12px;
+}
+
+.hub-entry-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+
+.hub-entry-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  padding: 6px 10px;
+  background-color: var(--cardbg);
+  border: 1px solid var(--hr-color);
+  border-radius: 7px;
+  cursor: pointer;
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.hub-entry-item:hover {
+  border-color: var(--primary);
+}
+
+.hub-entry-info {
+  display: block;
+  min-width: 0;
+  flex: 1 1 0%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+
+.hub-entry-title {
+  font-weight: 700;
+  font-size: calc(0.85rem + 2px);
+  color: var(--text-main);
+}
+
+.hub-entry-date,
+.hub-entry-location {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+
+.hub-entry-badges {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: nowrap;
+  justify-content: flex-end;
+  gap: 5px;
+  flex-shrink: 0;
+}
+
+.hub-entry-empty {
+  font-size: 0.88rem;
+  opacity: 0.7;
+  padding: 4px 0;
+}
+
+.legend-grid {
+  border: 1px solid var(--hr-color);
+  border-radius: 8px;
+  background: rgba(128, 128, 128, 0.03);
+  padding: 2px 14px;
+}
+
+.legend-row {
+  display: grid;
+  grid-template-columns: 88px 1fr;
+  gap: 10px;
+  align-items: start;
+  padding: 11px 0;
+  border-bottom: 1px solid var(--hr-color);
+}
+
+.legend-row:last-child {
+  border-bottom: none;
+}
+
+.legend-category {
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  opacity: 0.75;
+  padding-top: 4px;
+}
+
+.legend-items {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  font-size: 0.88rem;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px 12px;
+}
+
+.legend-items li {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  min-width: 0;
+}
+
+.legend-items .badge i {
+  color: inherit;
+  width: auto;
+}
+
+.legend-footer-note {
+  margin-top: 18px;
+  padding: 12px 16px;
+  background: rgba(128, 128, 128, 0.08);
+  border-radius: 8px;
+  font-size: 0.9rem;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.legend-footer-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  line-height: 1.45;
+}
+
+.legend-footer-item i {
+  margin-top: 3px;
+  flex-shrink: 0;
+}
+
+.legend-footer-bulb {
+  font-size: 1.05rem;
+  opacity: 0.85;
+}
+
+#my-masters-list .hub-master-badge {
+  display: none;
+}
+
+@media screen and (max-width: 680px) {
+  .hub-tabs {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .hub-tab {
+    gap: 5px;
+    padding: 10px 6px;
+    font-size: 0.82rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+  }
+
+  .hub-tab:nth-child(3n) {
+    border-right: none;
+  }
+
+  .hub-tab:nth-child(n + 4) {
+    border-bottom: none;
+  }
+.hub-tabs:has(.hub-tab[data-hub-tab="masters"][hidden]) {
+    display: flex;
+    flex-wrap: wrap;
+  }
+
+  .hub-tabs:has(.hub-tab[data-hub-tab="masters"][hidden]) .hub-tab {
+    flex: 1 1 33.333%;
+  }
+
+  .hub-tabs:has(.hub-tab[data-hub-tab="masters"][hidden]) .hub-tab:nth-child(3) {
+    border-right: none;
+  }
+
+  .hub-tabs:has(.hub-tab[data-hub-tab="masters"][hidden]) .hub-tab:nth-child(n + 4) {
+    border-bottom: none;
+  }
+
+  #nft-box .hub-master-badge {
+    display: none;
+  }
+
+  .hub-entry-badges .badge {
+    font-size: 0.75rem;
+    padding: 2px 6px;
+  }
+
+  .legend-grid {
+    padding: 2px 10px;
+  }
+
+  .legend-row {
+    grid-template-columns: 74px 1fr;
+    gap: 8px;
+  }
+
+  .legend-category {
+    font-size: 0.72rem;
+  }
+
+  .legend-items {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: repeat(3, auto);
+    grid-auto-flow: column;
+    gap: 7px 8px;
+    font-size: 0.82rem;
+  }
+
+  .legend-items .badge {
+    font-size: 0.75rem;
+    padding: 3px 5px;
+  }
+}
+
+@media screen and (max-width: 480px) {
+  .hub-tabs {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: repeat(3, auto);
+    grid-auto-flow: column;
+  }
+
+  .hub-tab {
+    font-size: 0.8rem;
+    border-right: 1px solid rgba(255, 255, 255, 0.14);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+  }
+
+  .hub-tab:nth-child(n + 4) {
+    border-right: none;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+  }
+
+  .hub-tab:nth-child(3),
+  .hub-tab:nth-child(6) {
+    border-bottom: none;
+  }
+
+  .legend-row {
+    grid-template-columns: 1fr;
+    gap: 6px;
+  }
+
+  .legend-category {
+    padding-top: 0;
+  }
+}
